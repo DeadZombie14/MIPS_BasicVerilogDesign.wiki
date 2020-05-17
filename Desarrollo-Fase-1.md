@@ -2,7 +2,7 @@
 ### Datapath tipo R
 Este proyecto se inicia después de tener el diseño de CFDEEX, por lo cual ya se creo un reporte detallado de todos los módulos utilizados durante ese diseño, por lo cual solo se dará una explicación breve de estos módulos.
 
-(Modulos CFDEEX)[]
+[Desarrollo CFDEEX](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Desarrollo-CFDEEX)
 
 Para iniciar primero diseñamos el esquema sin nombres de cableado, esto para poder ir añadiendo conforme modifiquemos el esquema y poder tener un esquema el cual esté completamente acorde a nuestro diseño.
 
