@@ -341,3 +341,15 @@ always@*
 	end
 endmodule
 ```
+
+### BFF2
+Este buffer marca el final de la etapa (Decode).
+Al igual que los demás buffers retienen los datos que son ingresados en sus respectivas entradas, y al ejecutar un ciclo de reloj este libera los datos que fueron ingresados.
+Esto quiere decir que para que una instrucción se puede ejecutar completamente en estas tres etapas se requieren 4 ciclos de reloj (4 veces posedge o 4 veces nedge), un ciclo de reloj correspondiente a PC y los otros 3 a los buffers 0-2.
+
+
+Estos son los módulos que se utilizaron en la actividad anterior para partir de aquí a un procesador con todas sus etapas completas y pueda ejecutar cualquier tipo de instrucciones que son R, I y J.
+
+[Desarrollo Fase 1(Tipo R)](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Desarrollo-Fase-1)
+[Desarrollo Fase 2 (Tipo I)]()
+[Desarrollo Fase 3 (Tipo J)]()
