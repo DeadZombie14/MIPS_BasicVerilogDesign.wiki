@@ -358,3 +358,4 @@ Después de haber revisado el archivo para verificar que todos los módulos func
 ![](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/TB_Test_Wave.jpg)
 ![](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/TB_Test_BR.jpg)
 
+[Desarrollo de la fase 2 (Tipo I)](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Desarrollo-Fase-2-(Tipo-I))
