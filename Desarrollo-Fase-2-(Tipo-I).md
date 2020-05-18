@@ -218,6 +218,42 @@ end
 
 endmodule
 ```
+![](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/dataMemory.PNG)
 
-## Banco de registros
 ## TestBench
+Para la prueba de las instrucciones tipo I, solo utilizamos 4 instrucciones que son (BEQ, LW, SW y SLTI). Las cuales se inicializan en el testbench con el archivo .txt enviado para realizar las respectivas pruebas. Mientra que el bano de registros queda intacto como en las instrucciones tipo R.
+```verilog
+`timescale 1ns/1ps // Definir escala de tiempo
+module DatapathI_TB();
+
+reg clk = 1;
+wire [31:0]resultado;
+
+CPUControlRType DatapathI_TB(.clk_CPU(clk),.resultado(resultado));
+
+always #10 clk = !clk;
+
+initial
+    begin
+    $readmemb("C:/Users/aleja/OneDrive/Documentos/GitHub/MIPS_BasicVerilogDesign/TestF1_BReg.mem",DatapathI_TB.BR.registerBank);
+    $readmemb("C:/Users/aleja/OneDrive/Documentos/GitHub/MIPS_BasicVerilogDesign/TestF2_MemInstruct.mem",DatapathI_TB.IM.instBank);
+
+    #30 //carga de memoria
+    
+    #400
+
+    $stop;
+    end
+endmodule 
+```
+![Wave TB_fase2](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/Datapath_I/Wiki/TB_fase2.png)
+
+Esta imagen representa los resultados obtenidos durante la ejecución de las instrucciones tipo I.
+
+![Instrucciones en ensamblador](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/Datapath_I/Wiki/Instrucciones_ensamblador2.png)
+
+Instrucciones utilizadas en la ejecución en lenguaje ensamblador.
+
+![Instrucciones en binario](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/Datapath_I/Wiki/Instrucciones_binario2.png)
+
+Instrucciones traducidas a binario.
