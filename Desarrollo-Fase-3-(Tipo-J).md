@@ -1,9 +1,11 @@
 #Datapath Tipo J
 En la tercer semana, comenzamos con la fase 3 del proyecto la cual consta de implementar las instrucciones de tipo J, las cuales consisten en un salto condicional en el cual están estructuradas por un opcode de 16 bits y una dirección de 26 bits. 
 Con los módulos anteriores
+
 [CFDEEX](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Desarrollo-CFDEEX)
 [Datapath tipo R](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Desarrollo-Fase-1)
 [Datapath I](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Desarrollo-Fase-2-(Tipo-I))
+
 Se podrán describir y modificar los módulos necesarios para implementación de las instrucciones de tipo J que a continuación se especificaran en la wiki.
 
 ## Control 
@@ -174,7 +176,7 @@ always@*
 endmodule
 ```
 
-##ALUCTRL
+## ALUCTRL
 
 La modificacion que se hizo en este modulo fue agregarle la entrada correspondiente a J que le indica a la ALU que debe hacer un NOP para asi mostrar como resultado 32 bits en 0 y activar la señal ZF
 
@@ -284,7 +286,7 @@ endmodule
 
 ```
 
-##BF0
+## BF0
 
 Las modificaciones que se le hicieron al modulo Bf0 son de tamaños de variables y se agregaron elementos como nuevos outputs, también se hizo una modificación dentro del always para poder pasar una nueva señal.
 
@@ -326,7 +328,7 @@ end
 //5  4  3  2  1  0   FUNCTION
 endmodule
 ```
-##BF1
+## BF1
 Se modifico el tamaño de la señal M de 2'b a 3 bits, se agrego la señal concatenadora tanto en la entrada como en la salida y por ultimo se agregaron estas dos señales al always 
 
 ```verilog
@@ -374,7 +376,7 @@ end
 
 endmodule
 ```
-##MUX4
+## MUX4
 
 Este modulo fue una implementación nueva que necesitaban las instrucciones de tipo j en el cual se le indica cual de las dos direcciones son las que debe pasar segun la entrada que le llegue desde el control, si es 1 pasara la correspondiente para que se ejecute el salto sino solo mandara el segundo input.
 
@@ -405,7 +407,7 @@ end
 endmodule
 ```
 
-##SLL2_J
+## SLL2_J
 
 Por ultimo se agregó el modulo SSL2 el cual se encarga de hacer que la cifra que es ingresada tenga una salida con una cifra múltiplo de 4 para asi poder brincar a la instrucción en el comienzo de la dirección correcta.
 
