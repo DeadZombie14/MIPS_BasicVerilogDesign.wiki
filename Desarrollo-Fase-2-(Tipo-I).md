@@ -10,7 +10,7 @@ En esta fase de la wiki solo se describirán módulos nuevos que se implementara
 Este modulo ya tiene una descripción en la fase 1, ya que también fue utilizada para las instrucciones tipo R, pero recibe modificaciones de las cuales se van a mencionar:
 Se agregaron 4 casos en el switch que corresponden a las 4 instrucciones tipo I que se utilizaran en este MIPS (Lw, Sw, Slti y BEQ), cada uno es diferente ya que a diferencia de las instrucciones tipo R, las I necesitan de señales habilitadas diferentes por cada instrucción por lo tanto se necesita 4 diferentes opecode que mande sus respectivas señales a los multiplexores y a los módulos con entradas de señales de la unidad de control.
 Otra modificación fue que una señal de AluOp se agrando a 3 bits para poder seleccionar las operaciones en la ALUCTRL.
-Este modulo pertenece a la etapa de Decode (DE) del pipline
+Este modulo pertenece a la etapa de Decode (DE) del pipeline
 ```verilog
 // Def I/O
 module Control(
@@ -107,7 +107,7 @@ endmodule
 ```
 
 ## ALU Control
-AL igual que el modulo anterior este ya esta descrito en las fases anteriores, la unica modificacion que recibe es el tamaño de la señal que recibe por parte de la unidad de control aumenta de dos bits a 3 bits.
+Al igual que el modulo anterior este ya esta descrito en las fases anteriores, la única modificación que recibe es el tamaño de la señal que recibe por parte de la unidad de control aumenta de dos bits a 3 bits.
 ```verilog
 // Def I/O
 module ALUCTRL(
