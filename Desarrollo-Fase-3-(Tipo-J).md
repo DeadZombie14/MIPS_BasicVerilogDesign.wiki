@@ -3,7 +3,9 @@ En la tercer semana, comenzamos con la fase 3 del proyecto la cual consta de imp
 Con los módulos anteriores
 
 [CFDEEX](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Desarrollo-CFDEEX)
+
 [Datapath tipo R](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Desarrollo-Fase-1)
+
 [Datapath I](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Desarrollo-Fase-2-(Tipo-I))
 
 Se podrán describir y modificar los módulos necesarios para implementación de las instrucciones de tipo J que a continuación se especificaran en la wiki.
@@ -12,8 +14,8 @@ Se podrán describir y modificar los módulos necesarios para implementación de
 
 El modulo control el cual es perteneciente a la etapa de Decode (DE) en pipeline
 Este modulo previamente utilizado en instrucciones de tipo R e instrucciones de tipo  I se modifico agregando los siguientes puntos:
-Se agregó un case que corresponde a la instrucción de tipo J en el cual fue puesto el opcode correspondiente a la instruccion j que tiene dentro de el las diversas señales que seran enviadas a los diferentes multiplexores que se encuentran en el datapath 
-Se modifico la señal de entrada M a 4 bits ya que se le agrego el bit correspondiente del multiplexorencargado de que se ejecute o no el salto y se le agrego esta señal a cada uno de los case que se encuentran en el modulo.
+Se agregó un case que corresponde a la instrucción de tipo J en el cual fue puesto el opcode correspondiente a la instrucción j que tiene dentro de el las diversas señales que serán enviadas a los diferentes multiplexores que se encuentran en el datapath 
+Se modifico la señal de entrada M a 4 bits ya que se le agrego el bit correspondiente del multiplexor encargado de que se ejecute o no el salto y se le agrego esta señal a cada uno de los case que se encuentran en el modulo.
 
 ```verilog
 // Def I/O
@@ -178,7 +180,8 @@ endmodule
 
 ## ALUCTRL
 
-La modificacion que se hizo en este modulo fue agregarle la entrada correspondiente a J que le indica a la ALU que debe hacer un NOP para asi mostrar como resultado 32 bits en 0 y activar la señal ZF
+La explicación de todos los módulos a los cuales solo se les hizo modificaciones se encuentran en las fases anteriores por lo que solo se hablará acerca de estas.
+La modificación que se hizo en este modulo fue agregarle la entrada correspondiente a J que le indica a la ALU que debe hacer un NOP para así mostrar como resultado 32 bits en 0 y activar la señal ZF
 
 ```verilog
 // Def I/O
@@ -378,7 +381,7 @@ endmodule
 ```
 ## MUX4
 
-Este modulo fue una implementación nueva que necesitaban las instrucciones de tipo j en el cual se le indica cual de las dos direcciones son las que debe pasar segun la entrada que le llegue desde el control, si es 1 pasara la correspondiente para que se ejecute el salto sino solo mandara el segundo input.
+Este modulo fue una implementación nueva que necesitaban las instrucciones de tipo j en el cual se le indica cual de las dos direcciones son las que debe pasar según la entrada que le llegue desde el control, si es 1 pasara la correspondiente para que se ejecute el salto sino solo mandara el segundo input.
 
 ```verilog
 // Def I/O
@@ -409,10 +412,10 @@ endmodule
 
 ## SLL2_J
 
-Por ultimo se agregó el modulo SSL2 el cual se encarga de hacer que la cifra que es ingresada tenga una salida con una cifra múltiplo de 4 para asi poder brincar a la instrucción en el comienzo de la dirección correcta.
+Por ultimo se agregó el modulo SSL2 el cual se encarga de hacer que la cifra que es ingresada tenga una salida con una cifra múltiplo de 4 para así poder brincar a la instrucción en el comienzo de la dirección correcta.
 
-Contiene 1 entrada la cual pertenece a la salida de la instruccion en dondde se toman los primeros 26 bits a los cuales dentro del always seran recorridos 2 bits.
-Presenta como salida el resultado de recorrer esos dos bits que convierten a la cifra en un multiplo de 4 
+Contiene 1 entrada la cual pertenece a la salida de la instrucción en donde se toman los primeros 26 bits a los cuales dentro del always seran recorridos 2 bits.
+Presenta como salida el resultado de recorrer esos dos bits que convierten a la cifra en un múltiplo de 4 
 
 ```verilog
 // Def I/O
@@ -429,4 +432,35 @@ begin
     outputSll2_J[27:0] = inputSLL2_J[25:0] << 2;
 end
 
-endmodule```
+endmodule ```
+
+
+## Testbench
+
+Para comprobar que se ejecutan las instrucciones de tipo J correctamente debíamos hacer una prueba con el testbench por lo que creamos un nuevo archivo en el cual se iba a probar la instrucción jump con el archivo .mem que inicializa la memoria que realizara las pruebas correspondientes.
+```verilog
+`timescale 1ns/1ps // Definir escala de tiempo
+module DatapathJ_TB();
+
+reg clk = 1;
+wire [31:0]resultado;
+
+CPUControlRType Datapath_TB(.clk_CPU(clk),.resultado(resultado));
+
+always #10 clk = !clk;
+
+initial
+    begin
+    $readmemb("C:/Users/luman/OneDrive/Documentos/GitHub/MIPS_BasicVerilogDesign/TestF1_BReg.mem",Datapath_TB.BR.registerBank);
+    $readmemb("C:/Users/luman/OneDrive/Documentos/GitHub/MIPS_BasicVerilogDesign/TestF3_MemInst.mem",Datapath_TB.IM.instBank);
+	$readmemb("C:/Users/luman/OneDrive/Documentos/GitHub/MIPS_BasicVerilogDesign/dataMemory.mem",Datapath_TB.DM.dataMemory);
+
+    #30 //carga de memoria
+    
+    #800
+
+    $stop;
+    end
+endmodule 
+``` 
+
