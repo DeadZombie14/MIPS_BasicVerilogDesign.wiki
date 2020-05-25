@@ -221,7 +221,7 @@ endmodule
 ![](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/dataMemory.PNG)
 
 ## TestBench
-Para la prueba de las instrucciones tipo I, solo utilizamos 4 instrucciones que son (BEQ, LW, SW y SLTI). Las cuales se inicializan en el testbench con el archivo .txt enviado para realizar las respectivas pruebas. Mientra que el bano de registros queda intacto como en las instrucciones tipo R.
+Para la prueba de las instrucciones tipo I, solo utilizamos 4 instrucciones que son (BEQ, LW, SW y SLTI). Las cuales se inicializan en el testbench con el archivo .txt enviado para realizar las respectivas pruebas. Mientra que el banco de registros queda intacto como en las instrucciones tipo R.
 ```verilog
 `timescale 1ns/1ps // Definir escala de tiempo
 module DatapathI_TB();
