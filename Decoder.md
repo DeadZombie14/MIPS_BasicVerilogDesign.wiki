@@ -280,7 +280,8 @@ Por ultimo se agregaron los parámetros para cada uno de los tipos de instrucci�
 
 ## Interfaz Grafica 
 
-Despues de haber implementado todo lo basico para que el decodificador hiciera sus funciones principales lo siguiente que se hizo fue hacer una interfaz grafica para que sea un entorno mas amigable al usarlo por lo que todo el siguiente extracto de codigo será relacionado con toda esta parte en la cual se le da el formato, tañano ancho y especificaciones para que tenga un buen aspecto y sea funcional.
+Después de haber implementado todo lo básico para que el decodificador hiciera sus funciones principales lo siguiente que se hizo fue hacer una interfaz gráfica para que sea un entorno mas amigable al usarlo por lo que todo el siguiente extracto de código será relacionado con toda esta parte en la cual se le da el formato, tamaño ancho y especificaciones para que tenga un buen aspecto y sea funcional.
+Al ultimo de este código se encuentra la función que llama a toda la aplicación y la ejecuta como tal.
 
 ```python
 class GUIDecoder:
@@ -700,4 +701,6 @@ class GUIDecoder:
 # Start main app
 app = GUIDecoder()
 ```
+Por ultimo este es el resultado final de nuestro decoder funcional, el cual muestra la lista de funciones que se tienen en el archivo y su equivalente en codigo binario. Del lado izquierdo se encuentra el editor para el codigo en samblador y del lado derecho se encuentra el editor para el codigo en binario, se debe de poner en las barras superiores en cada recuadro en que archivo se va a guardar lo que introduzcas y los dos botones de la parte superior funcionan para guardar lo que se ha escrito y para compilar el contenido de los archivos.
 
+![](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/SwitchToVerilator/Wiki/Anotaci%C3%B3n%202020-05-26%20230407.png) 
