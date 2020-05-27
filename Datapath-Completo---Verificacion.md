@@ -55,10 +55,12 @@ main:
 ```
 
 Como se puede ver en el código en los comentarios viene que hace cada una de las instrucciones, estas instrucciones se encuentran dentro de una función principal, la cual se va a seguir ejecutando hasta que beq sea verdadera.
-Las siguientes imágenes muestran dos memorias, en la primera imagen de memoria son los datos que se encontraban almacenados en el banco de registros después de la ejecución 
+Las siguientes imágenes muestran dos memorias, en la primera imagen de memoria son los datos que se encontraban almacenados en el banco de registros después de la ejecución. 
+ 
 
 ![1](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/1.png)
 
+En la segunda imagen podemos observar los datos que contiene la memoria de datos en donde se ven los cambio reflejados.
 ![2](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/2.png)
 
 Después se realizo el tb en el cual salieron las siguientes ondas que corroboran que las instrucciones funcionan de manera correcta y hacen lo que se le especifico en la memoria de instrucciones por lo que nuestro datapath corre correctamente 
