@@ -1,13 +1,25 @@
 Dado a que la explicación dentro de la exposición no fue clara, usaremos este modulo como medio para comprobar que nuestro datapath funciona a la perfección. Esto se hará por medio de una simulación en donde se correrán todas las instrucciones implementadas dentro de nuestro datapath las cuales son instrucciones de tipo I, J y R.
 
 Este en un listado de todas las instrucciones que están implementadas en nuestro datapath de los tres tipos de instrucciones:
-* ADD    * NOP    * LW
-* SUB    * SRL    * SW
-* MUL    * SLT    * BEQ
-* DIV    * XNOR   * SLTI
-* AND    * SLT    * J   
-* OR     * ORI
-* NOR    * ANDI
+* ADD    
+* NOP    
+* LW
+* SUB    
+* SRL    
+* SW
+* MUL    
+* SLT    
+* BEQ
+* DIV    
+* XNOR   
+* SLTI
+* AND    
+* SLT    
+* J   
+* OR     
+* ORI
+* NOR    
+* ANDI
 
 Estas instrucciones se pusieron dentro de un archivo en lenguaje ensamblador, este archivo contiene en total  instrucciones las cuales por medio del decodificador se convirtieron en lenguaje binario y se precargaron dentro de la memoria de instrucciones de nuestro datapath las instrucciones son las siguientes:
 ```asm
@@ -42,7 +54,14 @@ main:
  NOP $0, $0, $0
 ```
 
-Como se puede ver en el código en los comentarios viene que hace cada una de las instrucciones, estas instrucciones se encuentran dentro de una función principal, la cual se 
-La memoria de isntrucciones previamente precargada con las instrucciones en binario quedo de la siguiente manera 
+Como se puede ver en el código en los comentarios viene que hace cada una de las instrucciones, estas instrucciones se encuentran dentro de una función principal, la cual se va a seguir ejecutando hasta que beq sea verdadera.
+Las siguientes imágenes muestran dos memorias, en la primera imagen de memoria son los datos que se encontraban almacenados en el banco de registros después de la ejecución 
 
+![1](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/1.png)
+
+![2](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/2.png)
+
+Después se realizo el tb en el cual salieron las siguientes ondas que corroboran que las instrucciones funcionan de manera correcta y hacen lo que se le especifico en la memoria de instrucciones por lo que nuestro datapath corre correctamente 
+
+![](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/3.png)
 
