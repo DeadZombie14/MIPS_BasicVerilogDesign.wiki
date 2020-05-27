@@ -20,7 +20,7 @@ cwd = os.getcwd() # Current working directory
 ```
 ## Instrucciones
 
-Para almacenar las instrucciones con sus respectivos valores en binario se utilizaron los diccionarios en donde se definieron cada una de las instrucciones que ibamos a utilizar, dentro de este diccionario cada instriccion viene con su opcode, el nombre y el funct.
+Para almacenar las instrucciones con sus respectivos valores en binario se utilizaron los diccionarios en donde se definieron cada una de las instrucciones que íbamos a utilizar, dentro de este diccionario cada instrucción viene con su opcode, el nombre y el funct.
 
 ```python
 assemblyInstructionlist = [
@@ -52,12 +52,12 @@ assemblyInstructionlist = [
 
 ## Definiendo el cuerpo del decoder
 
-Para poder definirlo se necesita crear una clase la cual tiene como nombre decoder, dentro de el se le dan caracteristicas como:
+Para poder definirlo se necesita crear una clase la cual tiene como nombre decoder, dentro de el se le dan características como:
 
 ```python
 class Decoder:
 ```
-La primer caracteristica que se le da es poder almacenar los datos, guardar los valores en binario y en ensamblador asi como tambien se le asigna un contador para las instrucciones y los funct.
+La primer característica que se le da es poder almacenar los datos, guardar los valores en binario y en ensamblador así como también se le asigna un contador para las instrucciones y los funct.
 
 ```python
 def __init__(self):
@@ -77,10 +77,10 @@ def decode(self, guiInterface):
         pass
 ```
 
-Lo siguiente que se le agrega es lo mas importante lo cual es leer el ensamblador el cual lo lee desde un archivo ensamblador o directamente de la interfaz, y despues de convertirlo a binario esto lo introduce dentro de la memoria de isntrucciones.
-Esta funcion solo leera la linea si esta no esta en blanco y solo leera lo que no este en comentario.
+Lo siguiente que se le agrega es lo mas importante lo cual es leer el ensamblador el cual lo lee desde un archivo ensamblador o directamente de la interfaz, y después de convertirlo a binario esto lo introduce dentro de la memoria de instrucciones.
+Esta función solo leerá la linea si esta no esta en blanco y solo leerá lo que no este en comentario.
 
-```verilog
+```python
 def readAssembly(self, guiInterface, assemblyFile, binaryFile):
         assemblyFile = open(assemblyFile, "r")
         instMemoryFile = open(binaryFile,"w+")
@@ -124,4 +124,158 @@ def readAssembly(self, guiInterface, assemblyFile, binaryFile):
         assemblyFile.close()
         instMemoryFile.close()
 ```
+Después viene el inverso a lo anterior, si nosotros ingresamos el código binario de las instrucciones hará lo mismo que en el pasado, leerá linea por linea y solo lo hará con lo que no tenga comentario, después de haber leído cada una de las lineas y transformarlo lo guardará en un nuevo archivo en el cual se pondrá también una instrucción por linea.
+
+```python
+def readInstructionsPerLine(self,line):
+        ### Ignore any comment after the instructions
+        cut = line.find("#")
+        if cut:
+            line = line[:cut] # cut the rest of the line
+
+        ### Read instruction by instruction from the line given
+        ### NOTE: At the end I decided to just handle 1 instruction per line ###
+        returnedData = self.readInstruction(line)
+        newInst = {"instID":self.instCounter,"text":line.strip(),"binary":returnedData[0],"type":returnedData[1]}
+        self.instCounter = self.instCounter + 1
+        print(newInst)
+        self.instructionList.append(newInst)
+        pass
+```
+Lo siguiente es darle la forma a la instruccion dependiendo de lo que se encuentre en el archivo con una series de if los cuales daran el opcode correcto para la isntruccion 
+
+```python
+    def readInstruction(self,instructionText):
+        for instruction in assemblyInstructionlist:
+            if instructionText.split()[0].upper() == instruction["id"]:
+                if instruction["op"] == "000000" and instruction["id"] != "SLL" and instruction["id"] != "SRL":
+                    instructionType = "R"
+                    parameters = self.readParametersR(instructionText)
+                    return (instruction["op"] + parameters + instruction["funct"], instructionType)
+                elif instruction["op"] == "000000" and (instruction["id"] == "SLL" or instruction["id"] == "SRL")  : # R: Special
+                    instructionType = "R"
+                    parameters = self.readParametersRSA(instructionText)
+                    return (instruction["op"] + parameters + instruction["funct"], instructionType)
+                elif instruction["op"] == "000100": # I: BEQ
+                    instructionType = "I"
+                    parameters = self.readParametersI(instructionText)
+                    return (instruction["op"] + parameters, instructionType)
+                elif instruction["op"] == "100011": # I: LW
+                    instructionType = "IS"
+                    parameters = self.readParametersISWLW(instructionText)
+                    return (instruction["op"] + parameters, instructionType)
+                elif instruction["op"] == "101011": # I: SW
+                    instructionType = "IS"
+                    parameters = self.readParametersISWLW(instructionText)
+                    return (instruction["op"] + parameters, instructionType)
+                elif instruction["op"] == "001010": # I: SLTI
+                    instructionType = "I"
+                    parameters = self.readParametersI(instructionText)
+                    return (instruction["op"] + parameters, instructionType)
+                elif instruction["op"] == "001100": # I: ANDI
+                    instructionType = "I"
+                    parameters = self.readParametersI(instructionText)
+                    return (instruction["op"] + parameters, instructionType)
+                elif instruction["op"] == "001000": # I: ADDI
+                    instructionType = "I"
+                    parameters = self.readParametersI(instructionText)
+                    return (instruction["op"] + parameters, instructionType)
+                elif instruction["op"] == "001101": # I: ORI
+                    instructionType = "I"
+                    parameters = self.readParametersI(instructionText)
+                    return (instruction["op"] + parameters, instructionType)
+                elif instruction["op"] == "000010": # J: J
+                    instructionType = "J"
+                    parameters = self.readParametersJ(instructionText)
+                    return (instruction["op"] + parameters, instructionType)
+                elif instruction["op"] == "000011": # J: JAL
+                    instructionType = "J"
+                    parameters = self.readParametersJ(instructionText)
+                    return (instruction["op"] + parameters, instructionType)
+```
+Por ultimo se agregaron los parámetros para cada uno de los tipos de instrucción que vamos a utilizar ( I, J, R ), según el tipo de instrucción es los parámetros que debían llevar (rs, rt, rd, offset).
+
+```python
+ # Parameters for instruction type R
+    def readParametersR(self, line):
+        # Split 3 parameters from instruction
+        parameters = ""
+        for i in range(1,4):
+            word = line.split()[i]
+            word = word[1:] # Cut $ sign
+            if word[-1] == ",":
+                word = word[:-1] # Cut , sign if exists
+            parameters = parameters + f"{int(word):05b}"
+        return parameters + "00000" # now shamt is 0
+    
+    # Parameters for instruction type R SPECIAL
+    def readParametersRSA(self, line):
+        # Split 2 parameters from instruction
+        parameters = ""
+        for i in range(1,3):
+            word = line.split()[i]
+            word = word[1:] # Cut $ sign
+            if word[-1] == ",":
+                word = word[:-1] # Cut , sign if exists
+            parameters = parameters + f"{int(word):05b}"
+        word = line.split()[3]
+        parameters = parameters + f"{int(word):05b}" # Include the shamt value
+        return "00000" + parameters # now rs is 0
+
+    # Parameters for instruction type I
+    def readParametersI(self, line):
+        # Split 3 parameters from instruction
+        parameters = ""
+        for i in range(1,3):
+            word = line.split()[i]
+            word = word[1:] # Cut $ sign
+            if word[-1] == ",":
+                word = word[:-1] # Cut , sign if exists
+            parameters = parameters + f"{int(word):05b}"
+        # Get lower 16 bits from instruction
+        word = line.split()[3]
+        # if word[1] == "#":
+        #     word = word[1:] # Cut hashtag sign if exists
+        parameters = parameters + f"{int(word):016b}"
+        return parameters
+
+    # Parameters for instruction type I SW/LW
+    def readParametersISWLW(self, line):
+        # Split 3 parameters from instruction
+        
+        # First parameter: rt value
+        parameters = ""
+        word = line.split()[1]
+        word = word[1:] # Cut $ sign
+        if word[-1] == ",":
+            word = word[:-1] # Cut , sign if exists
+        parameters = parameters + f"{int(word):05b}"
+
+        word = line.split()[2]
+
+        # Third parameter: base value
+        baseValue = re.search('\(([^)]+)', word).group(1)
+        parameters = parameters + f"{int(baseValue):05b}" # Extract content inside parenthesis
+
+        # Second parameter: offset value
+        offsetValue = word[:word.find("(")] # Erase everything after the first parenthesis
+        parameters = parameters + f"{int(offsetValue):016b}"
+        return parameters
+
+    # Parameters for instruction type J
+    def readParametersJ(self, line):
+        parameters = ""
+        word = line.split()[1]
+        # If instAddress was specified
+        if re.search('^[0-9]', word):
+            parameters = f"{int(word):026b}"
+            return parameters
+        else:
+            # Find function in functList and replace its label to its instAddress
+            for function in self.functionProgramList:
+                if word == function['label']:
+                    parameters = f"{int(function['instAddress']):026b}"
+            return parameters
+```
+
 
