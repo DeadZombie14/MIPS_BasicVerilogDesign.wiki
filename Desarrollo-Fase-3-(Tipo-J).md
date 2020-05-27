@@ -467,3 +467,6 @@ En la siguiente imagen se puede observar que los resultados esperados son correc
 Con lo que podemos comprobar que la implementacion de estas intrucciones fue correcta 
 
 ![](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/Datapath_J/Wiki/Anotaci%C3%B3n%202020-05-24%20195046.png)
+
+
+[Decoder](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Decoder)
