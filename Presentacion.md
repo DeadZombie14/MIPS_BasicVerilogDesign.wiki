@@ -19,4 +19,4 @@ Seminario de soluciones a problemas de arquitectura de computadoras, sección D1
 El objetivo de esta wiki es reportar cada una de las cosas o elementos que se realizan en el proyecto, desde conceptos básicos utilizados en el transcurso, hasta elementos que se implementaran en el proyecto. El proyecto rata sobre un datapath que ejecutara ciertas instrucciones (aprox. 30 instrucciones), por lo cual todas y cada una de las fases y elementos serán reportados en esta wiki.
 
 
-[Introducción](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Introduccion)
+[Objetivos Datapath](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Objetivos-del-Datapath)
