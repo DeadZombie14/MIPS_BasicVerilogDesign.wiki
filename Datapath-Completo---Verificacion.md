@@ -73,3 +73,50 @@ Después se realizo el tb en el cual salieron las siguientes ondas que corrobora
 
 ![](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/3.png)
 
+Por ultimo se hicieron pruebas a cada una de las instrucciones que nuestro datapath realiza, las instrucciones son las siguientes: 
+
+```asm
+# Instrucciones para comprobar el funcionamiento del MIPS
+# NOP necesarios para la carga de memorias, y evitacion de arrores con jump
+ NOP $0, $0, $0
+ NOP $0, $0, $0
+ NOP $0, $0, $0
+ NOP $0, $0, $0
+main:
+ BEQ $1, $2, 9 # Compara el valor que esta en 1 != 2, por lo tanto ignora beq
+ Add $30, $31, $29 # Suma 30 + 31 = 61 <- Se guarda en 29
+ Sub $29, $29, $29 # Resta 61 - 61 = 0 <- Se guarda en 29
+ Div $20, $10, $23 # Divide 20 / 10 = 2 <- Se guarda en 23
+ AND $23, $23, $22 # Operacion 23 && 23 = 23 <- Se guarda en 22
+ OR $22, $21, $20 # Operacion 23 || 21 = 23 <- Se guarda en 20
+ LW $22, 0($0) # Recupera el contenido de $0 y lo guarda en $22 
+ ADDI $22, $22, 13 # Suma inmediata para sumarle a $22 el valor 13
+ SW $22, 0($0) # Guarda el contenido de $22 en el primer apartado de la memoria de datos 
+ ADD $1, $1, $1 # Suma 1 + 1 = 2 <- Se guarda en 1, esto con fin de salir del bucle de beq
+ j main
+# Jump de regreso al bucle beq para evaluar de nuevo
+ NOP $0, $0, $0
+ NOP $0, $0, $0
+```
+
+Despues estas instrucciones pasaron al decodificador para conventirlas en codigo binario 
+
+![](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/5.png)
+
+Ya realizando la simulacion de todas estas instrucciones lo que salio fue lo siguiente
+
+![](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/9.png)
+
+con las memorias de la siguiente forma:
+
+![Memoria de instrucciones](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/8.png)
+
+![Banco de registros](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/7.png)
+
+![Memoria de datos](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/6.png)
+
+
+
+
+
+
