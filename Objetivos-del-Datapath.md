@@ -12,4 +12,4 @@ En la siguiente imagen se muestra un esquema en el cual se ve el resultado final
 
 ![](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/d178f5ab1a9fcfacbfdc3082bf3665cc230e1c25/Wiki/objetivos.jpg)
 
-[Desarrollo Fase 1](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Desarrollo-Fase-1)
+[Introducción](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Introduccion)
