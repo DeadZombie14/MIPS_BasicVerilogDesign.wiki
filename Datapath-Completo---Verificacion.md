@@ -56,11 +56,17 @@ main:
 
 Como se puede ver en el código en los comentarios viene que hace cada una de las instrucciones, estas instrucciones se encuentran dentro de una función principal, la cual se va a seguir ejecutando hasta que beq sea verdadera.
 Las siguientes imágenes muestran dos memorias, en la primera imagen de memoria son los datos que se encontraban almacenados en el banco de registros después de la ejecución. 
- 
+En esta memoria podemos ver algunas de las instrucciones ejecutadas
+*  En el regitro 29 se cambio el dato que se tenia por un 61 el cual corresponde  al add que se encuentra en la línea 12. *  Después se guarda la disision de la línea 16 en el registro numero 23 en la memoria, el cual es dos.
+* La siguiente instrucción que se ve reflejada es el AND el cual da un resultado de 23 y se guarda en el registro 22.
+* El or que se ejecuta en la línea 20, arroja un resultado también de 23 y este lo guarda en el registro 20
+* En la instrucción que esta en la línea 22 se ejecuta una addi que da 31 y la guarda en el registro 31
+* Por ultimo se suman el registro 1 y 1 por lo que da 2 y con esto se rompe el bucle.
 
-![1](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/1.png)
+![1](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/1a.png)
 
-En la segunda imagen podemos observar los datos que contiene la memoria de datos en donde se ven los cambio reflejados.
+En la segunda imagen podemos observar los datos que contiene la memoria de datos en donde se  ve que la memoria quedo intacta y no hubo ningún cambio dentro de ella.
+
 ![2](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/2.png)
 
 Después se realizo el tb en el cual salieron las siguientes ondas que corroboran que las instrucciones funcionan de manera correcta y hacen lo que se le especifico en la memoria de instrucciones por lo que nuestro datapath corre correctamente 
