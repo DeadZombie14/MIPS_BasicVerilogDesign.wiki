@@ -2,7 +2,9 @@ Sección D12
 
 Equipo 1
 Robles Mora Alejandra
+
 Mendoza Morelos Martin Mathier
+
 Luis Manuel González Rodríguez
 
 Wiki GitHub
