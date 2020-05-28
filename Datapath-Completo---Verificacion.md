@@ -73,11 +73,14 @@ Después se realizo el tb en el cual salieron las siguientes ondas que corrobora
 
 ![](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/master/Wiki/3.png)
 
+
+## Segunda comprobación 
+
 Por ultimo se hicieron pruebas a cada una de las instrucciones que nuestro datapath realiza, las instrucciones son las siguientes: 
 
 ```asm
 # Instrucciones para comprobar el funcionamiento del MIPS
-# NOP necesarios para la carga de memorias, y evitacion de arrores con jump
+# NOP necesarios para la carga de memorias, y evitacion de errores con jump
  NOP $0, $0, $0
  NOP $0, $0, $0
  NOP $0, $0, $0
