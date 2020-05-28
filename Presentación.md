@@ -1,5 +1,5 @@
 Wiki para https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/
-(Dar clic aquí para ir a la wiki)[https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Presentación]
+[Dar clic aquí para ir a la wiki.](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Presentación)
 
 # ¿Quienes somos?
 
