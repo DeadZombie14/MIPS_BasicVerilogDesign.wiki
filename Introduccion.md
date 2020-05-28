@@ -29,4 +29,4 @@ Por último se encuentran las instrucciones de salto condicional las cuales apor
 
 ![](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/Datapath_I/Wiki/Tabla_ins.jpg)
 
-[Fase 1](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Fase-1)
+[https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Desarrollo-Fase-1](Desarrollo fase 1)
