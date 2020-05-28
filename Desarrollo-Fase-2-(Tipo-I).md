@@ -257,3 +257,5 @@ Instrucciones utilizadas en la ejecución en lenguaje ensamblador.
 ![Instrucciones en binario](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/blob/Datapath_I/Wiki/Instrucciones_binario2.png)
 
 Instrucciones traducidas a binario.
+
+[Fase 3 ](https://github.com/DeadZombie14/MIPS_BasicVerilogDesign/wiki/Desarrollo-Fase-3-(Tipo-J))
